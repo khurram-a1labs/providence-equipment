@@ -436,8 +436,16 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
 .contact-mini{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
 .contact-mini b{display:block;font-size:13.5px}
 .contact-mini small{color:var(--muted);font-size:12px}
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:36px 0 22px;position:sticky;top:84px;background:rgba(247,244,238,.95);backdrop-filter:blur(10px);z-index:5;overflow-x:auto}
-.tabs button{height:46px;padding:0 16px;font-weight:600;font-size:13.5px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs-bar{position:sticky;top:84px;z-index:5;margin:36px 0 22px;border-bottom:1px solid var(--line);background:rgba(247,244,238,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{height:46px;padding:0 16px;font-weight:600;font-size:13.5px;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap;flex:none}
+/* when more tabs sit off-screen, the edge fades and an arrow appears */
+.tabs.more-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent calc(100% - 8px));mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent calc(100% - 8px))}
+.tabs.more-l{-webkit-mask-image:linear-gradient(90deg,transparent 4px,#000 40px);mask-image:linear-gradient(90deg,transparent 4px,#000 40px)}
+.tabs.more-l.more-r{-webkit-mask-image:linear-gradient(90deg,transparent 4px,#000 40px,#000 calc(100% - 64px),transparent calc(100% - 8px));mask-image:linear-gradient(90deg,transparent 4px,#000 40px,#000 calc(100% - 64px),transparent calc(100% - 8px))}
+.tabs-more{position:absolute;right:0;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:0 4px 12px -6px rgba(15,26,46,.4);color:var(--navy);display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.tabs-bar.more-r .tabs-more{opacity:1;visibility:visible}
 .tabs button.on{color:var(--navy);border-color:var(--yellow)}
 .tabp{display:none;animation:in .35s var(--ease)}
 .tabp.on{display:block}
@@ -590,13 +598,16 @@ input[type=range]{accent-color:var(--navy);width:100%}
 }
 @media (max-width:960px){
   .topbar .tb-l .hide-m{display:none}
-  .hdr{grid-template-columns:auto 1fr auto;height:70px}
+  .hdr{grid-template-columns:1fr auto 1fr;height:84px}
   .hdr .nav{display:none}
-  .hdr .logo{grid-column:1}
-  .hdr .mob{display:flex;gap:8px;justify-content:flex-end;grid-column:3}
+  .hdr .logo{grid-column:2;grid-row:1;justify-self:center}
+  .hdr .mob{display:contents}
+  .hdr .mob [data-burger]{grid-column:1;grid-row:1;justify-self:start}
+  .hdr .mob a.burger{grid-column:3;grid-row:1;justify-self:end}
   .burger{display:inline-flex}
-  .logo img{height:48px}
-  header.site.scrolled .logo img{height:44px}
+  .logo img{height:62px}
+  header.site.scrolled .logo img{height:52px}
+  .mnav .panel{right:auto;left:0;transform:translateX(-100%)}
   .hero-card{min-height:600px}
   .hero-in{padding:40px 28px 220px}
   .hero h1{font-size:40px}
@@ -624,12 +635,16 @@ input[type=range]{accent-color:var(--navy);width:100%}
   .spec-grid,.hl{grid-template-columns:1fr}
   .keystats{grid-template-columns:1fr 1fr}
   .team{grid-template-columns:1fr 1fr}
-  .tabs{top:70px}
+  .tabs-bar{top:84px}
 }
 @media (max-width:960px){.lst{gap:16px}.lst>div:first-child{display:contents}.lst .gal{order:1}.lst .thumbs{order:2}.lst .buy{order:3}.lst .chiprow{order:4;margin-top:0}.lst .keystats{order:5;margin-top:0}}
 @media (min-width:961px){.hdr .mob{display:none}}
 @media (max-width:560px){
   .wrap{padding:0 16px}
+  .hdr{height:72px}
+  .logo img{height:54px}
+  header.site.scrolled .logo img{height:46px}
+  .tabs-bar{top:72px}
   .topbar .tb-r .hide-s{display:none}
   .topbar .tb-l{display:none}
   .topbar .wrap{justify-content:center}
@@ -640,7 +655,11 @@ input[type=range]{accent-color:var(--navy);width:100%}
   .sh h2::before,.sh h2::after{flex-basis:36px}
   .h-row{flex-direction:column;align-items:flex-start}
   .h-row h2,.ph-hd h1{font-size:28px}
-  .cats{grid-template-columns:repeat(3,1fr);gap:8px}
+  .cats{grid-template-columns:repeat(6,1fr);gap:8px}
+  .cats .cat{grid-column:span 2}
+  /* 17 categories + Clearance + Rentals on a 3-across grid: the last four cards go two per row, so
+     Clearance and Rentals sit side by side instead of Rentals ending up alone */
+  .cats .last>.cat:nth-last-child(-n+4){grid-column:span 3}
   .cat{padding:12px 4px 10px;border-radius:12px}
   .cat b{font-size:11.5px}
   .cat small{display:none}
@@ -660,6 +679,7 @@ input[type=range]{accent-color:var(--navy);width:100%}
   .thumbs{grid-template-columns:repeat(4,1fr)}
   .thumbs button:nth-child(5){display:none}
   .hl ul{grid-template-columns:1fr}
+  .tabs button{padding:0 12px}
   .wtb form{flex-direction:column;border-radius:16px}
   .wtb input{height:44px}
   .fbot{flex-direction:column;gap:8px}
@@ -1292,7 +1312,7 @@ P.listing = (id, q) => {
         <div class="contact-mini"><span class="av" style="background:var(--navy);color:var(--yellow)">PE</span><div><b>Have questions? Call ${PHONE}</b><small>or text us. Se habla español.</small></div><a class="icbtn" href="${SMS}" aria-label="Text us" style="margin-left:auto">${ic('msg', 16)}</a></div>
       </div>
     </div>
-    <div class="tabs" role="tablist">${tabs.map((t, i) => `<button role="tab" class="${i ? '' : 'on'}" data-tab="${t[0]}">${t[1]}</button>`).join('')}</div>
+    <div class="tabs-bar"><div class="tabs" role="tablist">${tabs.map((t, i) => `<button role="tab" class="${i ? '' : 'on'}" data-tab="${t[0]}">${t[1]}</button>`).join('')}</div><button type="button" class="tabs-more" data-tabs-more tabindex="-1" aria-hidden="true">${ic('chevR', 16)}</button></div>
     <div class="tabp on" data-p="desc"><div class="hl">
       <div><h3 style="font-size:17px;margin-bottom:14px">Machine highlights</h3><ul>${(m.hl || m.chips).map(h => `<li>${ic('check', 16)}${h}</li>`).join('')}</ul>${m.desc ? `<div class="prose" style="margin-top:20px"><p>${m.desc}</p></div>` : ''}</div>
       ${w ? `<div class="warranty"><div class="wh">${ic('shield', 18)} Warranty information</div><table class="spec">${warrRows.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table><p class="fine" style="padding:0 18px 14px">Extended coverage is available for purchase. Ask our sales team for details.</p></div>` : ''}
@@ -1309,7 +1329,11 @@ function runListing(id, q) {
   let gi = 0; const setG = i => { gi = (i + m.img.length) % m.img.length; const el = $('#gimg'); el.style.opacity = 0; setTimeout(() => { el.src = img(m.img[gi]); el.style.opacity = 1; }, 150); $('#gcnt').textContent = `${gi + 1} / ${m.img.length}`; $$('[data-gi]').forEach(b => b.classList.toggle('on', +b.dataset.gi === gi)); };
   $$('[data-g]').forEach(b => b.onclick = () => setG(gi + +b.dataset.g));
   $$('[data-gi]').forEach(b => b.onclick = () => setG(+b.dataset.gi));
-  $$('[data-tab]').forEach(b => b.onclick = () => { $$('[data-tab]').forEach(x => x.classList.toggle('on', x === b)); $$('.tabp').forEach(p => p.classList.toggle('on', p.dataset.p === b.dataset.tab)); });
+  const tl = $('.tabs'), tbar = $('.tabs-bar');
+  const edges = () => { const l = tl.scrollLeft > 4, r = tl.scrollLeft + tl.clientWidth < tl.scrollWidth - 4; tl.classList.toggle('more-l', l); tl.classList.toggle('more-r', r); tbar.classList.toggle('more-r', r); };
+  tl.addEventListener('scroll', edges, { passive: true }); new ResizeObserver(edges).observe(tl); edges();
+  $('[data-tabs-more]').onclick = () => tl.scrollBy({ left: tl.clientWidth * .6 });
+  $$('[data-tab]').forEach(b => b.onclick = () => { $$('[data-tab]').forEach(x => x.classList.toggle('on', x === b)); $$('.tabp').forEach(p => p.classList.toggle('on', p.dataset.p === b.dataset.tab)); tl.scrollTo({ left: b.offsetLeft - (tl.clientWidth - b.offsetWidth) / 2 }); });
   const cb = $('[data-calc]');
   if (cb) {
     cb.onclick = () => $('#calc').classList.toggle('open');
