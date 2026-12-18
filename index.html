@@ -166,7 +166,7 @@ header.site.scrolled .logo img{height:52px}
 .sfield{display:flex;align-items:center;gap:10px;padding:6px 14px;border-left:1px solid var(--line);min-width:0}
 .sfield label{display:block;font-size:11px;font-weight:600;color:var(--ink);letter-spacing:.01em}
 .sfield input,.sfield select{width:100%;border:0;outline:0;background:transparent;font-size:13px;color:var(--muted);padding:2px 0;appearance:none;cursor:pointer}
-.sfield input{cursor:text}
+.sfield input{cursor:text;text-overflow:ellipsis}
 .sfield .f{flex:1;min-width:0}
 .searchbar .btn{height:50px;padding:0 26px}
 /* custom dropdown: the whole field (label, value, arrow) is one button */
@@ -195,6 +195,7 @@ header.site.scrolled .logo img{height:52px}
 /* ---------- Category cards ---------- */
 .cats{display:grid;grid-template-columns:repeat(7,1fr);gap:14px}
 .cat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 10px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .3s;box-shadow:0 1px 2px rgba(15,26,46,.04)}
+button.cat{width:100%}
 .cat:hover{transform:translateY(-4px);box-shadow:0 18px 32px -18px rgba(15,26,46,.35);border-color:#cfd6e2}
 .cat .eq{width:100%;max-width:116px;height:70px;transition:transform .4s var(--ease)}
 .cat:hover .eq{transform:scale(1.06)}
@@ -203,24 +204,16 @@ header.site.scrolled .logo img{height:52px}
 .cats .last{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,calc((100% - 6*14px)/7));justify-content:center;gap:14px}
 
 /* ---------- Brands ---------- */
-.brands{display:grid;grid-template-columns:repeat(7,1fr);align-items:center;border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden}
-.brand{height:96px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line-2);transition:background .3s}
-.brand:last-child{border-right:0}
-.brand span{transition:transform .35s var(--ease),opacity .3s;opacity:.88}
+.brands{display:flex;flex-wrap:wrap;gap:1px;background:var(--line-2);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.brand{position:relative;flex:1 1 calc(16.666% - 1px);height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;transition:background .3s}
+.brand .bn,.brand img{opacity:.9;transition:transform .35s var(--ease),opacity .3s,color .3s}
+.brand .bn{font-family:var(--ff-h);font-weight:800;font-size:19px;line-height:1.1;letter-spacing:-.01em;color:var(--ink-2);text-align:center;padding:0 10px}
+.brand img{max-width:72%;max-height:46px;object-fit:contain}
+.brand small{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:11px;font-weight:600;color:var(--navy-3);opacity:0;transform:translateY(4px);transition:opacity .25s,transform .25s var(--ease)}
 .brand:hover{background:var(--bg)}
-.brand:hover span{opacity:1;transform:scale(1.07)}
-.bm{font-family:var(--ff-h);font-weight:900;letter-spacing:-.01em;line-height:1}
-.bm.kubota{font-style:italic;color:#E2231A;font-size:30px;text-transform:lowercase;letter-spacing:-.03em}
-.bm.catb{font-size:32px;color:#111;position:relative}
-.bm.catb i{position:absolute;left:50%;bottom:-2px;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:9px solid #FFCD11;transform:translateX(-35%)}
-.bm.jd{color:#367C2B;font-size:19px;display:flex;align-items:center;gap:7px;letter-spacing:.02em}
-.bm.jd svg{width:26px;height:26px}
-.bm.bobcat{font-size:27px;color:#111;font-weight:800}
-.bm.case{font-size:30px;color:#111;letter-spacing:.04em;font-weight:900;text-align:center}
-.bm.case small{display:block;font-size:7px;letter-spacing:.32em;color:#C8102E;margin-top:3px}
-.bm.genie{font-size:30px;color:#0057A8;font-weight:800;font-style:italic}
-.bm.nh{font-size:17px;color:#1D3E92;display:flex;align-items:center;gap:7px;letter-spacing:.03em}
-.bm.nh svg{width:24px;height:24px}
+.brand:hover .bn,.brand:hover img{opacity:1;transform:translateY(-6px)}
+.brand:hover .bn{color:var(--navy)}
+.brand:hover small,.brand:focus-visible small{opacity:1;transform:none}
 .disclaim{font-size:12px;color:var(--muted);text-align:center;margin-top:12px}
 
 /* ---------- Machine cards ---------- */
@@ -584,9 +577,14 @@ input[type=range]{accent-color:var(--navy);width:100%}
   .cats{grid-template-columns:repeat(5,1fr)}
   .cats .last{display:contents}
   .grid{grid-template-columns:repeat(3,1fr)}
-  .searchbar{grid-template-columns:auto 1fr 1fr 1fr auto}
-  .searchbar .sfield.price{display:none}
   .team{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:961px) and (max-width:1180px){
+  .searchbar{grid-template-columns:auto 1.3fr 1fr 1fr 1fr auto;gap:4px;padding:10px}
+  .searchbar .seg button{padding:0 14px}
+  .searchbar .sfield{padding:6px 10px;gap:8px}
+  .cs-btn{padding:6px 10px;gap:8px}
+  .searchbar .btn{padding:0 18px}
 }
 @media (max-width:960px){
   .topbar .tb-l .hide-m{display:none}
@@ -608,8 +606,7 @@ input[type=range]{accent-color:var(--navy);width:100%}
   .searchbar .kw{grid-column:1/-1}
   .searchbar .btn{grid-column:1/-1}
   .cats{grid-template-columns:repeat(4,1fr);gap:10px}
-  .brands{grid-template-columns:repeat(4,1fr)}
-  .brand{border-bottom:1px solid var(--line-2)}
+  .brand{flex-basis:calc(25% - 1px)}
   .grid,.grid.g3,.auc{grid-template-columns:repeat(2,1fr)}
   .steps{grid-template-columns:1fr 1fr}
   .deals,.tiles{grid-template-columns:1fr}
@@ -627,7 +624,7 @@ input[type=range]{accent-color:var(--navy);width:100%}
   .team{grid-template-columns:1fr 1fr}
   .tabs{top:70px}
 }
-@media (max-width:960px){.lst{gap:16px}.lst>div:first-child{display:contents}.lst .gal{order:1}.lst .thumbs{order:2}.lst .buy{order:3}.lst .chiprow{order:4;margin-top:0}.lst .keystats{order:5;margin-top:0}.brands .brand:last-child{grid-column:1/-1}}
+@media (max-width:960px){.lst{gap:16px}.lst>div:first-child{display:contents}.lst .gal{order:1}.lst .thumbs{order:2}.lst .buy{order:3}.lst .chiprow{order:4;margin-top:0}.lst .keystats{order:5;margin-top:0}}
 @media (min-width:961px){.hdr .mob{display:none}}
 @media (max-width:560px){
   .wrap{padding:0 16px}
@@ -645,8 +642,9 @@ input[type=range]{accent-color:var(--navy);width:100%}
   .cat{padding:12px 4px 10px;border-radius:12px}
   .cat b{font-size:11.5px}
   .cat small{display:none}
-  .brands{grid-template-columns:repeat(2,1fr)}
-  .brand{height:80px}
+  .brand{height:80px;flex-basis:calc(33.333% - 1px)}
+  .brand .bn{font-size:14.5px}
+  .brand small{display:none}
   .grid,.grid.g3,.auc,.steps,.revs{grid-template-columns:1fr}
   .grid.rows .mc{flex-direction:column}
   .grid.rows .mc .ph{width:100%}
@@ -754,6 +752,13 @@ const win = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" 
 const p = d => `<path d="${d}" fill="${K}"/>`;
 const r = (x, y, w, h, rx = 2) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${K}"/>`;
 const ground = `<ellipse cx="50" cy="59.5" rx="42" ry="2.2" fill="#000" opacity=".09"/>`;
+const knob = (x, y, rr) => `<circle cx="${x}" cy="${y}" r="${rr + .9}" fill="none" stroke="${K}" stroke-width="2.2" stroke-dasharray="1.7 1.5"/>` + wheel(x, y, rr);
+const chip = (x, y, a, w = 3.6, h = 1.6) => `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx=".5" fill="${K}" transform="rotate(${a} ${x} ${y})"/>`;
+const saw = (cx, cy, R, n = 14) => { const pt = (a, rr) => `${(cx + Math.cos(a) * rr).toFixed(2)} ${(cy + Math.sin(a) * rr).toFixed(2)}`; let d = ''; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, b = (i + .5) / n * Math.PI * 2, c = (i + 1) / n * Math.PI * 2; d += (i ? ' L' : 'M') + pt(a, R) + ' L' + pt(b, R + 3) + ' L' + pt(c, R); } return `<path d="${d}Z" fill="${K}"/>`; };
+const exBucket = (dx, dy, s) => `<g transform="translate(${dx} ${dy}) scale(${s})">` + `<path d="M34 14 L66 14 L86 47 Q74 57 54 57 Q31 57 26 37 Q24 23 34 14Z" fill="${K}"/>`
+  + `<circle cx="41" cy="11" r="5" fill="${K}"/><circle cx="41" cy="11" r="1.9" fill="${WH}"/><circle cx="59" cy="11" r="5" fill="${K}"/><circle cx="59" cy="11" r="1.9" fill="${WH}"/>`
+  + `<path d="M64 19.5 L81 47" stroke="${WH}" stroke-width="1.7" stroke-linecap="round"/><path d="M32.5 24 Q29.5 47 53 51" stroke="${WH}" stroke-width="1.3" fill="none" opacity=".6"/>`
+  + `<path d="M80 43 L97 46.5 L84 50.5Z M75 49 L91 53.5 L77 56Z" fill="${K}"/></g>`;
 
 const EQUIP = {
   skid: ground + r(28, 30, 38, 14, 3) + r(31, 10, 22, 24, 3) + win(35, 14, 14, 14) + p('M53 14 L64 17 L73 29 L73 36 L67 36 L65 29 L55 22Z') + p('M69 31 L88 31 L91 47 L71 47Z') + wheel(37, 47, 8.5) + wheel(58, 47, 8.5),
@@ -766,13 +771,13 @@ const EQUIP = {
   forklift: ground + r(69, 6, 5.5, 46, 1) + r(74, 29, 4, 20, 1) + p('M74 46 L96 46 L96 50 L74 50Z') + p('M29 8 H66 V12 H33 V30 H29Z') + r(62, 8, 3.5, 24, 1) + p('M17 30 L66 30 L68 48 L17 48 Q13 48 13 44 L13 34 Q13 30 17 30Z') + r(36, 21, 10, 10, 2) + wheel(28, 49, 8.5) + wheel(58, 49, 8.5),
   dozer: ground + p('M6 29 L14 29 L14 34 L11 51 L7 51Z') + r(20, 26, 48, 17, 3) + r(25, 7, 23, 22, 3) + win(28, 10, 17, 15) + r(56, 13, 3.5, 14, 1) + r(66, 38, 12, 5, 1) + p('M77 18 Q70 37 78 56 L87 56 Q80 37 87 18Z') + track(12, 41, 62, 15),
   wheelloader: ground + p('M10 25 L50 25 L53 45 L10 45Z') + r(30, 6, 21, 23, 3) + win(33, 9, 15, 15) + r(49, 31, 15, 10, 2) + p('M52 30 L73 23 L77 29 L56 38Z') + p('M72 18 L95 22 L93 46 L74 42Z') + wheel(22, 47, 11.5) + wheel(63, 47, 11.5),
-  utv: ground + `<path d="M27 32 L35 11 L67 11 L75 30" stroke="${K}" stroke-width="4" fill="none" stroke-linejoin="round"/>` + r(10, 26, 20, 7, 2) + p('M12 30 L86 30 Q90 30 91 34 L92 42 L9 42 L9 34 Q9 30 12 30Z') + r(44, 20, 12, 12, 2) + wheel(24, 46, 10.5) + wheel(76, 46, 10.5),
+  utv: ground + r(5, 23, 29, 12, 2) + `<path d="M8 27.5 H31" stroke="${WH}" stroke-width="1.3" opacity=".85"/>` + p('M4 33 H90 Q93 33 94 36 L95 41 H4Z') + p('M63 23 L82 25 Q88 26 91 31 L93 34 L60 34Z') + r(92, 33, 5, 5, 1.5) + r(40, 26, 17, 7, 2) + r(38, 13, 6, 21, 2) + `<path d="M37 34 L40 6.5 L62 6.5 L71 25" stroke="${K}" stroke-width="3.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 16 L33 24" stroke="${K}" stroke-width="2.6" stroke-linecap="round"/><path d="M63 25 L58 17 M55 17.5 L61 16" stroke="${K}" stroke-width="2.6" stroke-linecap="round"/>` + knob(21, 46, 10) + knob(77, 46, 10),
   mower: ground + p('M17 43 L84 43 L79 51 L22 51Z') + p('M24 31 L79 33 Q84 34 84 38 L84 43 L24 43Z') + p('M20 21 L33 21 L35 33 L20 33Z') + p('M18 12 L25 12 L27 26 L21 26Z') + `<path d="M62 33 L57 19" stroke="${K}" stroke-width="3.5"/><ellipse cx="56" cy="18" rx="7" ry="2.6" fill="${K}"/>` + wheel(30, 45, 11) + wheel(76, 50, 6.5),
   trailer: ground + `<path d="M14 26 V34 M30 26 V34 M46 26 V34 M62 26 V34 M78 26 V34" stroke="${K}" stroke-width="2.5"/>` + r(12, 24, 70, 3, 1) + r(10, 33, 76, 6, 1.5) + p('M84 34 L99 38 L99 40 L84 40Z') + p('M2 53 L11 34 L16 34 L8 53Z') + r(28, 30, 36, 4, 2) + wheel(38, 46, 7.5) + wheel(55, 46, 7.5),
-  attach: `<ellipse cx="50" cy="59.5" rx="38" ry="2.2" fill="#000" opacity=".09"/>` + p('M16 16 L50 10 Q78 8 86 26 L92 50 L56 52 L30 50 Q18 46 15 34Z') + `<path d="M24 22 Q48 16 70 18" stroke="${WH}" stroke-width="2.4" fill="none" opacity=".85"/>` + r(10, 12, 10, 26, 2) + p('M60 52 L66 58 L70 52Z M70 52 L76 58 L80 52Z M80 52 L86 58 L90 52Z') + `<circle cx="15" cy="20" r="2.4" fill="${WH}"/><circle cx="15" cy="32" r="2.4" fill="${WH}"/>`,
+  attach: `<ellipse cx="50" cy="59.5" rx="44" ry="2.2" fill="#000" opacity=".09"/>` + r(10, 4, 20, 12, 3) + r(28, 7, 6, 6, 1.5) + r(18.5, 15, 3.5, 40, 1) + [0, 1, 2, 3, 4].map(i => p(`M9 ${23 + i * 7.4} L31 ${19 + i * 7.4} L31 ${22.6 + i * 7.4} L9 ${26.6 + i * 7.4}Z`)).join('') + p('M17.5 55 L23 55 L20.25 61Z') + exBucket(30, 4, .82),
   grader: ground + r(5, 28, 32, 13, 3) + r(32, 29, 62, 4, 1.5) + r(37, 9, 19, 23, 3) + win(40, 12, 13, 15) + `<path d="M58 33 L66 43" stroke="${K}" stroke-width="3"/>` + p('M52 42 Q62 47 75 42 L75 48 Q62 53 52 48Z') + r(86, 30, 6, 12, 1) + wheel(13, 47, 9) + wheel(32, 47, 9) + wheel(89, 47, 8.5),
   rotary: ground + p('M8 30 Q8 26 12 26 L72 26 Q76 26 76 30 L76 44 L8 44Z') + r(6, 42, 72, 5, 2) + r(36, 16, 12, 11, 2) + `<path d="M42 16 V10 M76 32 L98 24 M76 40 L98 26" stroke="${K}" stroke-width="3.2" stroke-linecap="round"/>` + `<path d="M14 34 H70" stroke="${WH}" stroke-width="1.8" opacity=".6"/>` + wheel(20, 51, 6.5) + wheel(64, 51, 6.5),
-  mulcher: ground + r(22, 30, 38, 14, 3) + r(25, 10, 21, 24, 3) + win(28, 14, 14, 14) + p('M46 14 L58 18 L66 28 L60 33 L54 23 L48 21Z') + r(64, 25, 32, 7, 2) + `<rect x="64" y="31" width="32" height="18" rx="9" fill="${K}"/>` + `<path d="M70 40 H90" stroke="${WH}" stroke-width="2" stroke-dasharray="3 3"/>` + wheel(31, 47, 8.5) + wheel(52, 47, 8.5),
+  mulcher: ground + track(4, 44, 40, 13) + r(6, 30, 34, 15, 3) + r(8, 10, 19, 23, 3) + win(11, 13, 13, 14) + p('M27 14 L38 17 L47 26 L43 31 L36 23 L29 21Z') + `<path d="M47 22 L52 13 L72 13 L77 22" stroke="${K}" stroke-width="3" fill="none" stroke-linejoin="round"/>` + p('M45 22 L76 22 Q79 22 79 25 L79 40 L45 40Z') + saw(62, 46, 9.5, 16) + `<circle cx="62" cy="46" r="5.2" fill="${WH}"/><circle cx="62" cy="46" r="2.4" fill="${K}"/>` + `<rect x="87" y="47" width="9" height="10" rx="1" fill="${K}"/><ellipse cx="91.5" cy="47" rx="4.5" ry="1.6" fill="${WH}" stroke="${K}" stroke-width="1.2"/>` + chip(81, 43, 30) + chip(86, 37, -20) + chip(93, 40, 60) + chip(83, 31, 10, 3, 1.4) + chip(91, 31, -45, 3, 1.4) + chip(96, 35, 20, 2.6, 1.3),
   clearance: `<g transform="rotate(-18 50 32)"><path d="M24 14 L64 14 L84 32 L64 50 L24 50 Q19 50 19 45 L19 19 Q19 14 24 14Z" fill="${Y}" stroke="${K}" stroke-width="2.4" stroke-linejoin="round"/><circle cx="68" cy="32" r="4.2" fill="#fff" stroke="${K}" stroke-width="2.2"/><text x="40" y="40.5" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="22" fill="${K}">$</text></g><path d="M71 32 Q84 22 92 30" stroke="${K}" stroke-width="2" fill="none" stroke-linecap="round" transform="rotate(-18 50 32)"/>`,
   rentals: `<path d="M12 9 H88" stroke="${K}" stroke-width="3.2" stroke-linecap="round"/><path d="M32 9 L32 21 M68 9 L68 21" stroke="${K}" stroke-width="2.2" stroke-dasharray="2.4 1.6"/><rect x="18" y="21" width="64" height="31" rx="4" fill="${Y}" stroke="${K}" stroke-width="2.4"/><text x="50" y="43" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="17" letter-spacing="1" fill="${K}">RENT</text>`
 };
@@ -832,7 +837,8 @@ const AUCTION_URL = 'https://www.providence-equipment.com/hs-timed-auctions/';
 const REGISTER_URL = 'https://www.providence-equipment.com/hs-timed-auctions/sso/registration?to=/hs-timed-auctions/';
 const APR = 9, TERM = 60;
 
-/* 19 categories in the client's order. count = live-site count */
+/* 19 categories in the client's order. c = live-site count. It only decides stocked vs "Ask us"; numbers are not shown
+   because this preview holds a sample of the listings, so they could never match the results page. */
 const CATS = [
   { k: 'skid-steers', n: 'Skid Steers', i: 'skid', c: 63 },
   { k: 'mini-excavators', n: 'Mini Excavators', i: 'miniex', c: 19 },
@@ -860,15 +866,25 @@ const ALLCATS = [...CATS.filter(c => !c.route), ...XCATS];
 const catName = k => (ALLCATS.find(c => c.k === k) || {}).n || k;
 const HP = { lt40: 'Less than 40 HP', '40-99': '40 HP to 99 HP', '100-174': '100 HP to 174 HP' };
 
+/* Brands Providence lists under "Brands We Carry" on its live site (Dec 2026).
+   logo: paste the official logo file here (SVG or transparent PNG, as a data URI or URL) and it replaces the name. */
 const BRANDS = [
-  { k: 'kubota', n: 'Kubota', html: '<span class="bm kubota">kubota</span>' },
-  { k: 'caterpillar', n: 'CAT', html: '<span class="bm catb">CAT<i></i></span>' },
-  { k: 'john-deere', n: 'John Deere', html: '<span class="bm jd">JOHN DEERE</span>' },
-  { k: 'bobcat', n: 'Bobcat', html: '<span class="bm bobcat">Bobcat</span>' },
-  { k: 'case', n: 'CASE', html: '<span class="bm case">CASE<small>CONSTRUCTION</small></span>' },
-  { k: 'genie', n: 'Genie', html: '<span class="bm genie">Genie</span>' },
-  { k: 'new-holland', n: 'New Holland', html: '<span class="bm nh">NEW HOLLAND</span>' }
+  { k: 'kubota', n: 'Kubota', logo: '' },
+  { k: 'caterpillar', n: 'CAT', logo: '' },
+  { k: 'john-deere', n: 'John Deere', logo: '' },
+  { k: 'bobcat', n: 'Bobcat', logo: '' },
+  { k: 'case', n: 'CASE', logo: '' },
+  { k: 'new-holland', n: 'New Holland', logo: '' },
+  { k: 'takeuchi', n: 'Takeuchi', logo: '' },
+  { k: 'asv', n: 'ASV', logo: '' },
+  { k: 'komatsu', n: 'Komatsu', logo: '' },
+  { k: 'jcb', n: 'JCB', logo: '' },
+  { k: 'genie', n: 'Genie', logo: '' },
+  { k: 'jlg', n: 'JLG', logo: '' }
 ];
+/* A brand counts as in stock when at least one listing carries it; filters and search only offer those */
+const inStock = k => M.some(m => m.brand === k);
+const stockBrands = () => BRANDS.filter(b => inStock(b.k));
 const brandName = k => (BRANDS.find(b => b.k === k) || {}).n || k;
 
 /* Machines: real listings from the live inventory. Rental rates are sample values until the rental price list is supplied. */
@@ -903,7 +919,7 @@ const M = [
 const byId = id => M.find(m => m.id === id);
 
 const DEALS = [
-  { t: '2018 Caterpillar 313FL', c: 'Crawler excavator', p: 89900, d: '1,608 hrs  ·  Also for rent' },
+  { t: '2018 Caterpillar 313FL', c: 'Crawler excavator', p: 89900, d: '1,608 hrs' },
   { t: '2024 Kubota L3302HST', c: 'Tractor, under 40 HP', p: 19499, d: '253 hrs  ·  4WD  ·  Loader' },
   { t: 'Land Pride RC4015', c: 'Rotary mower', p: 7599, d: '15 ft 6 in cut' },
   { t: 'Toft 680', c: 'Attachment', p: 3300, d: 'Used' },
@@ -964,7 +980,6 @@ function machineCard(m, mode = 'sale') {
   const href = `#/listing/${m.id}${rent ? '?mode=rent' : ''}`;
   const tags = [];
   if (m.listed <= 3 && !rent) tags.push('<span class="tag y">Just listed</span>');
-  if (m.rent && !rent) tags.push('<span class="tag">Also for rent</span>');
   if (rent) tags.push('<span class="tag n">For rent</span>');
   const bottom = rent
     ? `<div class="avail ${m.rent.avail.includes('now') ? 'now' : 'later'}">${m.rent.avail}</div>
@@ -979,6 +994,13 @@ function machineCard(m, mode = 'sale') {
       <div class="meta"><span>${ic('clock', 13)} ${num(m.hrs)} hrs</span><span>${ic('pin', 13)} Trinidad, TX</span></div>
       ${bottom}
     </div></article>`;
+}
+/* In-stock brands open their listings; the rest open "Find a machine for me", never an empty results page */
+function brandTile(b) {
+  const mark = b.logo ? `<img src="${b.logo}" alt="${b.n}">` : `<span class="bn">${b.n}</span>`;
+  return inStock(b.k)
+    ? `<a class="brand" href="#/inventory?brand=${b.k}" aria-label="Shop ${b.n} machines">${mark}<small>Shop now</small></a>`
+    : `<button type="button" class="brand" data-modal="find" data-need="${b.n}" aria-label="Ask us to find a ${b.n} machine">${mark}<small>Ask us to find one</small></button>`;
 }
 function wtb() {
   return `<section class="wrap wtb-sec"><div class="wtb rv">
@@ -1034,7 +1056,9 @@ P.home = () => {
   const rent = M.filter(m => m.rent);
   const cats = CATS.map((c, i) => {
     const href = c.route || `#/inventory?cat=${c.k}`;
-    const el = `<a class="cat rv" style="--i:${i % 7}" href="${href}">${equipSvg(c.i)}<b>${c.n}</b><small>${c.c ? c.c + ' available' : 'Ask us'}</small></a>`;
+    const el = c.c
+      ? `<a class="cat rv" style="--i:${i % 7}" href="${href}">${equipSvg(c.i)}<b>${c.n}</b><small>${c.k === 'clearance' ? 'View deals' : c.k === 'rentals' ? 'View rentals' : 'View machines'}</small></a>`
+      : `<button type="button" class="cat rv" style="--i:${i % 7}" data-modal="find" data-need="${c.n.replace(/s$/, '')}" aria-label="Ask us to find ${c.n.toLowerCase()}">${equipSvg(c.i)}<b>${c.n}</b><small>Ask us</small></button>`;
     return el;
   });
   return `
@@ -1053,7 +1077,7 @@ P.home = () => {
       <div class="seg" data-seg><span class="pill"></span><button type="button" class="on" data-v="sale">Buy</button><button type="button" data-v="rent">Rent</button></div>
       <div class="sfield kw">${ic('search', 18)}<div class="f"><label for="hs-q">Keyword</label><input id="hs-q" name="q" placeholder="Make, model or stock number"></div></div>
       ${csel({ id: 'hs-c', name: 'cat', label: 'Category', opts: [['', 'All categories'], ...CATS.filter(c => !c.route).map(c => [c.k, c.n])] })}
-      ${csel({ id: 'hs-b', name: 'brand', label: 'Brand', opts: [['', 'Any brand'], ...BRANDS.map(b => [b.k, b.n])] })}
+      ${csel({ id: 'hs-b', name: 'brand', label: 'Brand', opts: [['', 'Any brand'], ...stockBrands().map(b => [b.k, b.n])] })}
       ${csel({ id: 'hs-p', name: 'price', label: 'Price', cls: 'price', opts: [['', 'Any price'], ['0-50000', 'Under $50,000'], ['50000-80000', '$50,000 to $80,000'], ['80000-150000', '$80,000 to $150,000'], ['150000-', '$150,000 +']] })}
       <button class="btn btn-y">Search ${ic('search', 16)}</button>
     </form>
@@ -1066,7 +1090,7 @@ P.home = () => {
 
   <section class="sec tight" style="padding-top:8px"><div class="wrap">
     <div class="sh rv"><h2>Shop by Brand</h2></div>
-    <div class="brands rv">${BRANDS.map(b => `<a class="brand" href="#/inventory?brand=${b.k}" aria-label="Shop ${b.n} inventory">${b.html}</a>`).join('')}</div>
+    <div class="brands rv">${BRANDS.map(brandTile).join('')}</div>
     <p class="disclaim">Providence Equipment is not an authorized dealer for the brands shown.</p>
   </div></section>
 
@@ -1118,7 +1142,7 @@ P.home = () => {
 /* ---------- Inventory ---------- */
 const invState = { view: 'grid', sort: 'new' };
 P.inventory = (q, rentalsPage = false) => {
-  const mode = rentalsPage ? 'rent' : (q.type || 'sale');
+  const mode = rentalsPage ? 'rent' : 'sale';
   const head = rentalsPage
     ? pageHead({ crumb: [['Rentals']], h1: 'Equipment rentals', lead: 'Construction, aerial and ag machines for short jobs and long hauls. Rental rates and availability are shown on each machine.', acts: `<button class="btn btn-y" data-modal="rental">Request a rental quote ${ic('arrow', 16)}</button><a class="btn btn-o" href="${TEL}">${ic('phone', 16)} ${PHONE}</a>` })
     : pageHead({ crumb: [['Inventory']], h1: 'Equipment for sale', lead: `Showing machines from our yard in Trinidad, Texas. Every listing shows an estimated monthly payment.`, acts: `<a class="btn btn-o" href="#/rentals">${ic('cal', 16)} Looking to rent?</a><button class="btn btn-o" data-alert>${ic('mail', 16)} Alert me about new matches</button>` });
@@ -1127,9 +1151,8 @@ P.inventory = (q, rentalsPage = false) => {
     <aside class="filters" id="filters" aria-label="Filters">
       <h3>Filters <button type="button" data-freset>Reset all</button></h3>
       <div class="fg"><label for="f-q">Keyword</label><input class="inp" id="f-q" data-f="q" placeholder="Make, model or stock #" value="${q.q || ''}"></div>
-      ${rentalsPage ? '' : `<div class="fg"><span class="lbl">Listing type</span><div class="seg" data-ftype><span class="pill"></span><button type="button" data-v="sale" class="${mode === 'sale' ? 'on' : ''}">For sale</button><button type="button" data-v="rent" class="${mode === 'rent' ? 'on' : ''}">For rent</button></div></div>`}
       <div class="fg"><span class="lbl">Category</span>${cats.map(c => `<label class="chk"><input type="checkbox" data-fc value="${c.k}" ${q.cat === c.k ? 'checked' : ''}> ${c.n}<em></em></label>`).join('')}</div>
-      <div class="fg"><span class="lbl">Brand</span>${BRANDS.map(b => `<label class="chk"><input type="checkbox" data-fb value="${b.k}" ${q.brand === b.k ? 'checked' : ''}> ${b.n}<em></em></label>`).join('')}</div>
+      <div class="fg"><span class="lbl">Brand</span>${stockBrands().map(b => `<label class="chk"><input type="checkbox" data-fb value="${b.k}" ${q.brand === b.k ? 'checked' : ''}> ${b.n}<em></em></label>`).join('')}</div>
       <div class="fg"><span class="lbl">Price</span><div class="two"><input class="inp" data-f="pmin" inputmode="numeric" placeholder="$ Min" value="${q.pmin || ''}"><input class="inp" data-f="pmax" inputmode="numeric" placeholder="$ Max" value="${q.pmax || ''}"></div></div>
       <div class="fg"><span class="lbl">Year</span><div class="two"><input class="inp" data-f="ymin" inputmode="numeric" placeholder="Min"><input class="inp" data-f="ymax" inputmode="numeric" placeholder="Max"></div></div>
       <div class="fg"><span class="lbl">Max hours</span><select class="inp" data-f="hmax"><option value="">Any hours</option><option value="500">Under 500</option><option value="1000">Under 1,000</option><option value="2500">Under 2,500</option><option value="5000">Under 5,000</option></select></div>
@@ -1149,7 +1172,7 @@ P.inventory = (q, rentalsPage = false) => {
     </div></section>` : '');
 };
 function runInventory(q, rentalsPage) {
-  const st = { mode: rentalsPage ? 'rent' : (q.type || 'sale'), hp: q.hp || '', q: q.q || '', cats: q.cat ? [q.cat] : [], brands: q.brand ? [q.brand] : [], pmin: q.pmin || '', pmax: q.pmax || '', ymin: '', ymax: '', hmax: '' };
+  const st = { mode: rentalsPage ? 'rent' : 'sale', hp: q.hp || '', q: q.q || '', cats: q.cat ? [q.cat] : [], brands: q.brand ? [q.brand] : [], pmin: q.pmin || '', pmax: q.pmax || '', ymin: '', ymax: '', hmax: '' };
   const res = $('#results'), cnt = $('#cnt'), chips = $('#chips');
   const sortSel = $('#sort'); sortSel.value = invState.sort;
   const setView = v => { invState.view = v; res.classList.toggle('rows', v === 'rows'); res.classList.toggle('g3', v !== 'rows'); $$('[data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === v)); };
@@ -1187,8 +1210,6 @@ function runInventory(q, rentalsPage) {
   $('#filters').addEventListener('change', sync);
   sortSel.onchange = () => { invState.sort = sortSel.value; render(); };
   $$('[data-view]').forEach(b => b.onclick = () => setView(b.dataset.view));
-  const tseg = $('[data-ftype]');
-  if (tseg) segInit(tseg, v => { st.mode = v; render(); });
   document.addEventListener('click', invClicks);
   function invClicks(e) {
     if (!document.body.contains(res)) { document.removeEventListener('click', invClicks); return; }
@@ -1212,7 +1233,6 @@ function runInventory(q, rentalsPage) {
 P.listing = (id, q) => {
   const m = byId(id);
   if (!m) return P.notfound();
-  const both = m.rent && m.price;
   const mode = q.mode === 'rent' && m.rent ? 'rent' : 'sale';
   const w = m.warranty;
   const wRemain = w ? Math.max(0, w.limit - m.hrs) : 0;
@@ -1251,7 +1271,7 @@ P.listing = (id, q) => {
   const tabs = [['desc', 'Description'], ['specs', 'Specifications'], ...(w ? [['warr', 'Warranty']] : []), ...(mode === 'sale' ? [['fin', 'Financing']] : [['rent', 'Rental terms']]), ['ship', 'Shipping']];
   const similar = M.filter(x => x.id !== m.id && (mode === 'rent' ? x.rent : true) && (x.cat === m.cat || x.brand === m.brand)).slice(0, 4);
   return `<div class="wrap">
-    <div class="lst-top"><nav class="crumb" style="margin:0"><a href="#/">Home</a>${ic('chevR', 12)}<a href="${mode === 'rent' ? '#/rentals' : '#/inventory'}">${mode === 'rent' ? 'Rentals' : 'Inventory'}</a>${ic('chevR', 12)}<a href="#/inventory?cat=${m.cat}">${catName(m.cat)}</a>${ic('chevR', 12)}<span>${m.make} ${m.model}</span></nav>
+    <div class="lst-top"><nav class="crumb" style="margin:0"><a href="#/">Home</a>${ic('chevR', 12)}<a href="${mode === 'rent' ? '#/rentals' : '#/inventory'}">${mode === 'rent' ? 'Rentals' : 'Inventory'}</a>${ic('chevR', 12)}<a href="${mode === 'rent' ? '#/rentals' : '#/inventory'}?cat=${m.cat}">${catName(m.cat)}</a>${ic('chevR', 12)}<span>${m.make} ${m.model}</span></nav>
       <div class="icbtns"><button class="icbtn ${favs.has(m.id) ? 'on' : ''}" data-fav="${m.id}" aria-label="Save">${ic('heart', 16)}</button><button class="icbtn" data-share aria-label="Share">${ic('share', 16)}</button><button class="icbtn" onclick="try{window.print()}catch(e){}" aria-label="Print">${ic('print', 16)}</button></div></div>
     <div class="lst">
       <div>
@@ -1263,8 +1283,7 @@ P.listing = (id, q) => {
       <div class="buy">
         <div><span class="cat-l" style="font-size:12.5px;color:var(--muted)">${m.type}  ·  Used</span>
         <h1>${title(m)}</h1>
-        <div class="idrow"><span>Hours: <b>${num(m.hrs)}</b></span><span>Stock #: <b>${m.stock}</b></span><span>Serial #: <b>${m.serial}</b></span></div>
-        ${both ? `<div class="seg modes" data-mode><span class="pill"></span><button type="button" data-v="sale" class="${mode === 'sale' ? 'on' : ''}">For sale</button><button type="button" data-v="rent" class="${mode === 'rent' ? 'on' : ''}">For rent</button></div>` : ''}</div>
+        <div class="idrow"><span>Hours: <b>${num(m.hrs)}</b></span><span>Stock #: <b>${m.stock}</b></span><span>Serial #: <b>${m.serial}</b></span></div></div>
         ${priceBox}
         <div class="contact-mini"><span class="av" style="background:var(--navy);color:var(--yellow)">PE</span><div><b>Have questions? Call ${PHONE}</b><small>or text us. Se habla español.</small></div><a class="icbtn" href="${SMS}" aria-label="Text us" style="margin-left:auto">${ic('msg', 16)}</a></div>
       </div>
@@ -1276,16 +1295,13 @@ P.listing = (id, q) => {
     </div></div>
     <div class="tabp" data-p="specs"><div class="spec-grid">${cards}</div></div>
     ${w ? `<div class="tabp" data-p="warr"><div class="warranty" style="max-width:640px"><div class="wh">${ic('shield', 18)} ${w.type}</div><table class="spec">${warrRows.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table></div></div>` : ''}
-    <div class="tabp" data-p="fin"><div class="prose"><p>Finance this machine through Elevate and our network of trusted lending partners. Business and personal loans are available.</p><p>Your estimated payment is <b>${money(pmt(m.price))}/mo</b> at ${APR}% APR for ${TERM} months with no money down.</p></div><a class="btn btn-y" href="#/financing?apply=${m.id}">Apply for Financing ${ic('arrow', 16)}</a></div>
-    <div class="tabp" data-p="rent"><div class="prose"><p>Rentals are available by the day, week or month. Delivery is quoted by distance from Trinidad, TX. A refundable deposit and proof of insurance are required.</p><p>Like the machine? Ask about putting your rental payments toward a purchase.</p></div></div>
+    ${mode === 'sale' ? `<div class="tabp" data-p="fin"><div class="prose"><p>Finance this machine through Elevate and our network of trusted lending partners. Business and personal loans are available.</p><p>Your estimated payment is <b>${money(pmt(m.price))}/mo</b> at ${APR}% APR for ${TERM} months with no money down.</p></div><a class="btn btn-y" href="#/financing?apply=${m.id}">Apply for Financing ${ic('arrow', 16)}</a></div>` : `<div class="tabp" data-p="rent"><div class="prose"><p>Rentals are available by the day, week or month. Delivery is quoted by distance from Trinidad, TX. A refundable deposit and proof of insurance are required.</p><p>Like the machine? Ask about putting your rental payments toward a purchase.</p></div></div>`}
     <div class="tabp" data-p="ship"><div class="prose"><p>We arrange equipment transportation nationwide from Trinidad, TX. Get a delivery estimate to your ZIP code.</p></div><a class="btn btn-n" href="#/shipping?for=${m.id}">${ic('truck', 16)} Request a shipping quote</a></div>
-    ${similar.length ? `<section style="margin-top:56px"><div class="h-row"><div><h2>Similar machines</h2></div><a class="btn btn-o" href="#/inventory?cat=${m.cat}">View all ${catName(m.cat).toLowerCase()}</a></div><div class="grid">${similar.map(x => machineCard(x, mode)).join('')}</div></section>` : ''}
+    ${similar.length ? `<section style="margin-top:56px"><div class="h-row"><div><h2>Similar machines</h2></div><a class="btn btn-o" href="${mode === 'rent' ? '#/rentals' : '#/inventory'}?cat=${m.cat}">View all ${catName(m.cat).toLowerCase()}</a></div><div class="grid">${similar.map(x => machineCard(x, mode)).join('')}</div></section>` : ''}
   </div>`;
 };
 function runListing(id, q) {
   const m = byId(id); if (!m) return;
-  const seg = $('[data-mode]');
-  if (seg) segInit(seg, v => go(`#/listing/${m.id}${v === 'rent' ? '?mode=rent' : ''}`));
   let gi = 0; const setG = i => { gi = (i + m.img.length) % m.img.length; const el = $('#gimg'); el.style.opacity = 0; setTimeout(() => { el.src = img(m.img[gi]); el.style.opacity = 1; }, 150); $('#gcnt').textContent = `${gi + 1} / ${m.img.length}`; $$('[data-gi]').forEach(b => b.classList.toggle('on', +b.dataset.gi === gi)); };
   $$('[data-g]').forEach(b => b.onclick = () => setG(gi + +b.dataset.g));
   $$('[data-gi]').forEach(b => b.onclick = () => setG(+b.dataset.gi));
@@ -1495,7 +1511,7 @@ function openModal(kind, d = {}) {
   else body = `<form data-form="${kind}" novalidate><div class="fbody"><div class="fields">${contactFields()}
     ${kind === 'viewing' ? `<div class="fld"><label>Preferred date <i>*</i></label><input class="inp" type="date" name="date" required><div class="err">Pick a date</div></div><div class="fld"><label>Time</label><select class="inp" name="time"><option>Morning</option><option>Midday</option><option>Afternoon</option></select></div>` : ''}
     ${kind === 'rental' ? `<div class="fld"><label>Start date <i>*</i></label><input class="inp" type="date" name="start" required><div class="err">Pick a start date</div></div><div class="fld"><label>Rental length</label><select class="inp" name="len"><option>1 day</option><option>1 week</option><option>1 month</option><option>Longer</option></select></div>${m ? '' : `<div class="fld full"><label>Machine <i>*</i></label><select class="inp" name="machine" required><option value="">Please select</option>${M.filter(x => x.rent).map(x => `<option>${title(x)}</option>`).join('')}<option>Something else</option></select><div class="err">Choose a machine</div></div>`}` : ''}
-    ${kind === 'find' ? `<div class="fld full"><label>What do you need? <i>*</i></label><input class="inp" name="need" required placeholder="e.g. Kubota SVL75 under $60,000"><div class="err">Tell us what you need</div></div>` : ''}
+    ${kind === 'find' ? `<div class="fld full"><label>What do you need? <i>*</i></label><input class="inp" name="need" required placeholder="e.g. Kubota SVL75 under $60,000" value="${d.need || ''}"><div class="err">Tell us what you need</div></div>` : ''}
     <div class="fld full"><label>Message</label><textarea class="inp" name="msg" placeholder="Questions, budget or timeline"></textarea></div></div>
     <div class="form-foot" style="margin-top:16px"><span class="fine">We never share your details.</span><button class="btn btn-y">${cfg[2]} ${ic('arrow', 16)}</button></div></div>${success('Request sent', 'Thanks. Our team will contact you within one business day.')}</form>`;
   const md = $('#modal');
