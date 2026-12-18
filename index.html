@@ -21,8 +21,9 @@
   --ff-h:'Archivo',system-ui,sans-serif;--ff-b:'Inter',system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--ff-b);color:var(--ink);background:var(--cream);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;background:var(--navy-2)}
+body{font-family:var(--ff-b);color:var(--ink);background:var(--cream);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+#main{flex:1 0 auto}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -76,9 +77,23 @@ header.site.scrolled .logo img{height:52px}
 .dd:hover .dd-menu,.dd:focus-within .dd-menu{opacity:1;visibility:visible;transform:none}
 .dd-menu a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:8px;font-size:13.5px;color:var(--ink-2)}
 .dd-menu a:hover{background:var(--line-2);color:var(--navy)}
-.dd-menu .grp{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 12px 4px}
-.dd-menu.mega{display:grid;grid-template-columns:1fr 1fr 1fr;min-width:720px;gap:0 8px}
-.dd-menu a.sub{padding:6px 12px 6px 24px;font-size:12.5px;color:var(--muted)}
+/* Inventory mega menu: labels (not links) > links > nested model links */
+.dd-menu.mega{min-width:790px;padding:0;overflow:hidden}
+.mm{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr)}
+.mm-col{padding:18px 12px 16px}
+.mm-col+.mm-col{border-left:1px solid var(--line-2)}
+.mm-grp+.mm-grp{margin-top:14px;padding-top:16px;border-top:1px solid var(--line-2)}
+.mm-h{display:flex;align-items:center;gap:8px;padding:0 12px 8px;font-size:11px;font-weight:700;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:var(--navy-3);cursor:default;user-select:none}
+.mm-h::before{content:"";flex:none;width:14px;height:2px;border-radius:2px;background:var(--yellow)}
+.dd-menu .mm a{padding:7px 12px;font-size:13.5px;font-weight:400;color:var(--ink-2);transition:background .2s,color .2s}
+.dd-menu .mm a:hover{background:var(--line-2);color:var(--navy)}
+.dd-menu .mm a .ic{color:var(--muted)}
+.mm-sub{margin:1px 0 5px 22px;padding-left:6px;border-left:1px solid var(--line)}
+.dd-menu .mm-sub a{padding:5px 10px;font-size:12.5px;color:var(--muted)}
+.mm-foot{display:flex;align-items:center;padding:10px 24px;background:var(--cream);border-top:1px solid var(--line-2)}
+.dd-menu .mm-foot a{padding:4px 0;gap:6px;font-weight:600;color:var(--navy)}
+.dd-menu .mm-foot a:hover{background:none;text-decoration:underline}
+@media (max-width:1100px){.dd-menu.mega{min-width:min(790px,calc(100vw - 40px))}}
 .burger{display:none;width:42px;height:42px;border-radius:10px;border:1px solid var(--line);align-items:center;justify-content:center}
 .mnav{position:fixed;inset:0;z-index:80;background:rgba(10,20,40,.4);opacity:0;visibility:hidden;transition:.3s}
 .mnav.open{opacity:1;visibility:visible}
@@ -86,6 +101,21 @@ header.site.scrolled .logo img{height:52px}
 .mnav.open .panel{transform:none}
 .mnav .panel a{display:block;padding:12px 6px;border-bottom:1px solid var(--line-2);font-weight:500}
 .mnav .panel .sub a{padding-left:18px;font-size:13px;color:var(--ink-2);font-weight:400}
+.m-acc{border-bottom:1px solid var(--line-2)}
+.m-acc summary{display:flex;align-items:center;justify-content:space-between;padding:12px 6px;font-weight:500;cursor:pointer;list-style:none}
+.m-acc summary::-webkit-details-marker{display:none}
+.m-acc summary .ic{color:var(--muted);transition:transform .3s var(--ease)}
+.m-acc[open] summary .ic{transform:rotate(180deg);color:var(--navy)}
+.m-acc[open] .m-mm{animation:in .35s var(--ease)}
+.m-mm{padding:2px 0 14px}
+.m-mm .mm-grp{padding-top:12px}
+.m-mm .mm-grp+.mm-grp{margin-top:12px;border-top:1px solid var(--line-2)}
+.m-mm .mm-h{padding:0 6px 6px}
+.mnav .panel .m-mm a{display:flex;align-items:center;gap:6px;border-bottom:0;border-radius:8px;padding:9px 6px 9px 28px;font-size:14px;font-weight:400;color:var(--ink-2)}
+.mnav .panel .m-mm a:hover{background:var(--line-2);color:var(--navy)}
+.m-mm .mm-sub{margin:0 0 4px 28px;padding-left:4px}
+.mnav .panel .m-mm .mm-sub a{padding:7px 6px 7px 10px;font-size:13px;color:var(--muted)}
+.mnav .panel .m-mm a.m-all{padding-left:6px;font-weight:600;color:var(--navy)}
 
 /* ---------- Section headings (italic navy with yellow rules, per client mock) ---------- */
 .sec{padding:72px 0}
@@ -139,6 +169,28 @@ header.site.scrolled .logo img{height:52px}
 .sfield input{cursor:text}
 .sfield .f{flex:1;min-width:0}
 .searchbar .btn{height:50px;padding:0 26px}
+/* custom dropdown: the whole field (label, value, arrow) is one button */
+.cs{position:relative}
+.searchbar .sfield.cs{padding:0;align-self:stretch}
+.cs-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;align-self:stretch;padding:6px 14px;border-radius:12px;text-align:left;transition:background .2s}
+.cs-btn:hover,.cs.open .cs-btn{background:var(--cream)}
+.cs-btn:focus-visible{outline:2px solid var(--navy-3);outline-offset:-2px;border-radius:12px}
+.cs-btn .f{flex:1;min-width:0}
+.cs-lbl{display:block;font-size:11px;font-weight:600;color:var(--ink);letter-spacing:.01em}
+.cs-val{display:block;font-size:13px;color:var(--muted);padding:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs.has .cs-val{color:var(--ink)}
+.cs-btn>.ic{color:var(--muted);transition:transform .3s var(--ease),color .2s}
+.cs-btn:hover>.ic,.cs.open .cs-btn>.ic{color:var(--navy)}
+.cs.open .cs-btn>.ic{transform:rotate(180deg)}
+.cs-menu{--dy:6px;position:absolute;top:calc(100% + 8px);left:0;min-width:100%;width:max-content;max-width:min(320px,calc(100vw - 32px));max-height:320px;overflow:auto;overscroll-behavior:contain;list-style:none;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 40px -20px rgba(15,26,46,.35);padding:6px;z-index:60;opacity:0;visibility:hidden;transform:translateY(var(--dy));transform-origin:top left;transition:opacity .2s var(--ease),transform .25s var(--ease),visibility 0s linear .25s}
+.cs.up .cs-menu{--dy:-6px;top:auto;bottom:calc(100% + 8px);transform-origin:bottom left}
+.cs.end .cs-menu{left:auto;right:0}
+.cs.open .cs-menu{opacity:1;visibility:visible;transform:none;transition:opacity .2s var(--ease),transform .25s var(--ease),visibility 0s}
+.cs-opt{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 12px;border-radius:8px;font-size:13.5px;color:var(--ink-2);cursor:pointer;user-select:none;transition:background .15s,color .15s}
+.cs-opt.act{background:var(--line-2);color:var(--navy)}
+.cs-opt[aria-selected="true"]{color:var(--navy);font-weight:600}
+.cs-opt .ic{color:var(--navy);opacity:0}
+.cs-opt[aria-selected="true"] .ic{opacity:1}
 
 /* ---------- Category cards ---------- */
 .cats{display:grid;grid-template-columns:repeat(7,1fr);gap:14px}
@@ -617,7 +669,7 @@ input[type=range]{accent-color:var(--navy);width:100%}
 
 /* ---------- Live feedback layer ---------- */
 #fb{font-family:var(--ff-b)}
-.fb-layer{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:70}
+.fb-layer{position:absolute;left:0;top:0;width:100%;height:0;overflow:visible;pointer-events:none;z-index:70}
 .fb-pin{position:absolute;pointer-events:auto;width:30px;height:30px;margin:-30px 0 0 -2px;border-radius:50% 50% 50% 4px;background:var(--yellow);color:#111;border:2px solid var(--navy);font-weight:800;font-size:12.5px;display:grid;place-items:center;box-shadow:0 8px 18px -8px rgba(11,34,87,.7);transition:transform .25s var(--ease);animation:pinin .35s var(--ease)}
 .fb-pin:hover,.fb-pin.on{transform:scale(1.15)}
 .fb-pin.on{background:var(--navy);color:#fff;border-color:var(--yellow)}
@@ -1000,9 +1052,9 @@ P.home = () => {
     <form class="searchbar ld" style="--d:5" id="hsearch" role="search">
       <div class="seg" data-seg><span class="pill"></span><button type="button" class="on" data-v="sale">Buy</button><button type="button" data-v="rent">Rent</button></div>
       <div class="sfield kw">${ic('search', 18)}<div class="f"><label for="hs-q">Keyword</label><input id="hs-q" name="q" placeholder="Make, model or stock number"></div></div>
-      <div class="sfield"><div class="f"><label for="hs-c">Category</label><select id="hs-c" name="cat"><option value="">All categories</option>${CATS.filter(c => !c.route).map(c => `<option value="${c.k}">${c.n}</option>`).join('')}</select></div>${ic('chev', 14)}</div>
-      <div class="sfield"><div class="f"><label for="hs-b">Brand</label><select id="hs-b" name="brand"><option value="">Any brand</option>${BRANDS.map(b => `<option value="${b.k}">${b.n}</option>`).join('')}</select></div>${ic('chev', 14)}</div>
-      <div class="sfield price"><div class="f"><label for="hs-p">Price</label><select id="hs-p" name="price"><option value="">Any price</option><option value="0-50000">Under $50,000</option><option value="50000-80000">$50,000 to $80,000</option><option value="80000-150000">$80,000 to $150,000</option><option value="150000-">$150,000 +</option></select></div>${ic('chev', 14)}</div>
+      ${csel({ id: 'hs-c', name: 'cat', label: 'Category', opts: [['', 'All categories'], ...CATS.filter(c => !c.route).map(c => [c.k, c.n])] })}
+      ${csel({ id: 'hs-b', name: 'brand', label: 'Brand', opts: [['', 'Any brand'], ...BRANDS.map(b => [b.k, b.n])] })}
+      ${csel({ id: 'hs-p', name: 'price', label: 'Price', cls: 'price', opts: [['', 'Any price'], ['0-50000', 'Under $50,000'], ['50000-80000', '$50,000 to $80,000'], ['80000-150000', '$80,000 to $150,000'], ['150000-', '$150,000 +']] })}
       <button class="btn btn-y">Search ${ic('search', 16)}</button>
     </form>
   </div></section>
@@ -1453,6 +1505,96 @@ function openModal(kind, d = {}) {
 }
 function closeModal() { $('#modal').classList.remove('open'); document.body.style.overflow = ''; }
 
+/* ================= Custom dropdown (select-only combobox) ================= */
+let csOpen = null;
+function csel({ id, name, label, opts, cls = '' }) {
+  return `<div class="sfield cs ${cls}" data-cs>
+    <input type="hidden" name="${name}" value="${opts[0][0]}">
+    <button type="button" class="cs-btn" id="${id}" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-list" aria-labelledby="${id}-lbl ${id}-val">
+      <span class="f"><span class="cs-lbl" id="${id}-lbl">${label}</span><span class="cs-val" id="${id}-val">${opts[0][1]}</span></span>${ic('chev', 14)}
+    </button>
+    <ul class="cs-menu" id="${id}-list" role="listbox" aria-labelledby="${id}-lbl" tabindex="-1">${opts.map(([v, t], i) => `<li class="cs-opt" role="option" id="${id}-o${i}" data-v="${v}" aria-selected="${i === 0}"><span>${t}</span>${ic('check', 15)}</li>`).join('')}</ul>
+  </div>`;
+}
+function csInit(root) {
+  const btn = $('.cs-btn', root), list = $('.cs-menu', root), hid = $('input[type=hidden]', root), val = $('.cs-val', root);
+  const opts = $$('.cs-opt', list);
+  let act = 0, typed = '', typedT;
+  const selIdx = () => Math.max(0, opts.findIndex(o => o.getAttribute('aria-selected') === 'true'));
+  const isOpen = () => root.classList.contains('open');
+  const setAct = (i, scroll = true) => {
+    act = Math.max(0, Math.min(opts.length - 1, i));
+    opts.forEach((o, j) => o.classList.toggle('act', j === act));
+    btn.setAttribute('aria-activedescendant', opts[act].id);
+    if (scroll) { const o = opts[act]; if (o.offsetTop < list.scrollTop) list.scrollTop = o.offsetTop - 6; else if (o.offsetTop + o.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = o.offsetTop + o.offsetHeight - list.clientHeight + 6; }
+  };
+  const choose = i => {
+    const o = opts[i]; if (!o) return;
+    opts.forEach(x => x.setAttribute('aria-selected', String(x === o)));
+    hid.value = o.dataset.v; val.textContent = o.textContent;
+    root.classList.toggle('has', !!o.dataset.v);
+    hid.dispatchEvent(new Event('change', { bubbles: true }));
+  };
+  const api = {
+    root,
+    open() {
+      if (csOpen && csOpen !== api) csOpen.close();
+      root.classList.remove('up', 'end'); list.style.maxHeight = '';
+      /* open downward when it fits, otherwise toward the side with more room (below the sticky header) */
+      const r = btn.getBoundingClientRect(), hdr = $('header.site').getBoundingClientRect().bottom;
+      const need = Math.min(list.scrollHeight, 320) + 14, below = innerHeight - r.bottom, above = r.top - Math.max(0, hdr);
+      const up = below < need && above > below;
+      if (up) root.classList.add('up');
+      const room = (up ? above : below) - 18; if (room < need) list.style.maxHeight = Math.max(150, room) + 'px';
+      if (list.getBoundingClientRect().right > innerWidth - 8) root.classList.add('end');
+      root.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); csOpen = api;
+      list.scrollTop = 0; setAct(selIdx());
+    },
+    close(focus) {
+      root.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.removeAttribute('aria-activedescendant');
+      opts.forEach(o => o.classList.remove('act')); if (csOpen === api) csOpen = null; if (focus) btn.focus();
+    }
+  };
+  const type = ch => {
+    clearTimeout(typedT); typed += ch.toLowerCase(); typedT = setTimeout(() => typed = '', 700);
+    const start = typed.length === 1 ? act + 1 : act, order = [...opts.slice(start), ...opts.slice(0, start)];
+    const hit = order.find(o => o.textContent.trim().toLowerCase().startsWith(typed));
+    if (hit) setAct(opts.indexOf(hit));
+  };
+  btn.addEventListener('click', () => isOpen() ? api.close() : api.open());
+  btn.addEventListener('keydown', e => {
+    const k = e.key, mod = e.ctrlKey || e.metaKey;
+    let done = true;
+    if (!isOpen()) {
+      if (k === 'ArrowDown' || k === 'ArrowUp' || k === 'Enter' || k === ' ') api.open();
+      else if (k === 'Home') { api.open(); setAct(0); }
+      else if (k === 'End') { api.open(); setAct(opts.length - 1); }
+      else if (k.length === 1 && k !== ' ' && !mod && !e.altKey) { api.open(); type(k); }
+      else done = false;
+    } else {
+      if (k === 'ArrowDown') setAct(act + 1);
+      else if (k === 'ArrowUp') { if (e.altKey) { choose(act); api.close(); } else setAct(act - 1); }
+      else if (k === 'Home') setAct(0);
+      else if (k === 'End') setAct(opts.length - 1);
+      else if (k === 'PageDown') setAct(act + 8);
+      else if (k === 'PageUp') setAct(act - 8);
+      else if (k === 'Enter' || k === ' ') { choose(act); api.close(); }
+      else if (k === 'Escape') api.close();
+      else if (k === 'Tab') { api.close(); done = false; }
+      else if (k.length === 1 && !mod && !e.altKey) type(k);
+      else done = false;
+    }
+    if (done) { e.preventDefault(); e.stopPropagation(); }
+  });
+  btn.addEventListener('keyup', e => { if (e.key === ' ') e.preventDefault(); });
+  list.addEventListener('mousedown', e => e.preventDefault());
+  list.addEventListener('mousemove', e => { const o = e.target.closest('.cs-opt'); if (o && opts.indexOf(o) !== act) setAct(opts.indexOf(o), false); });
+  list.addEventListener('click', e => { const o = e.target.closest('.cs-opt'); if (!o) return; choose(opts.indexOf(o)); api.close(true); });
+  root._cs = api;
+}
+document.addEventListener('pointerdown', e => { if (csOpen && !csOpen.root.contains(e.target)) csOpen.close(); });
+addEventListener('resize', () => { if (csOpen) csOpen.close(); });
+
 /* ================= Global wiring ================= */
 function segInit(seg, cb) {
   const pill = seg.querySelector('.pill'), btns = [...seg.querySelectorAll('button')];
@@ -1479,7 +1621,7 @@ function render() {
   const r = parts[0] || '';
   let html, after;
   switch (r) {
-    case '': html = P.home(); after = () => { segInit($('#hsearch [data-seg]')); }; break;
+    case '': html = P.home(); after = () => { segInit($('#hsearch [data-seg]')); $$('#hsearch [data-cs]').forEach(csInit); }; break;
     case 'inventory': html = P.inventory(q); after = () => runInventory(q, false); break;
     case 'rentals': html = P.inventory(q, true); after = () => runInventory(q, true); break;
     case 'listing': html = P.listing(parts[1], q); after = () => runListing(parts[1], q); break;
@@ -1499,6 +1641,7 @@ function render() {
     default: html = P.notfound();
   }
   const main = $('#main');
+  csOpen = null;
   main.innerHTML = `<div class="page">${html}${wtb()}</div>`;
   const key = NAVMAP[r] || '';
   $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === key));
@@ -1547,10 +1690,32 @@ window.addEventListener('scroll', () => $('header.site').classList.toggle('scrol
 
 /* ================= Shell ================= */
 function shell() {
-  const invMenu = `<div class="dd-menu mega">
-    <div><div class="grp">Construction</div><a href="#/inventory?cat=dozers">Dozers</a><a href="#/inventory?cat=excavators">Excavators</a><a href="#/inventory?q=KX040" class="sub">Kubota KX040 Mini Excavators</a><a href="#/inventory?q=U55" class="sub">Kubota U55 Excavators</a><a href="#/inventory?cat=loader-backhoes">Loader Backhoes</a><a href="#/inventory?cat=skid-steers">Skid Steers</a><a href="#/inventory?q=Kubota%20SVL" class="sub">Kubota Track Loaders</a><a href="#/inventory?q=SVL65" class="sub">Kubota SVL65</a><a href="#/inventory?q=SVL75" class="sub">Kubota SVL75</a><a href="#/inventory?q=SVL97" class="sub">Kubota SVL97</a><a href="#/inventory?cat=telehandlers">Telehandlers</a><a href="#/inventory?cat=compactors">Compactors / Rollers</a></div>
-    <div><div class="grp">Tractors and Ag</div><a href="#/inventory?cat=tractors&hp=lt40">Less than 40 HP</a><a href="#/inventory?cat=tractors&hp=40-99">40 HP to 99 HP</a><a href="#/inventory?cat=tractors&hp=100-174">100 HP to 174 HP</a><div class="grp">More</div><a href="#/inventory?cat=trucks">Trucks</a><a href="#/inventory?cat=trailers">Trailers</a><a href="#/inventory?cat=atvs-utvs">ATVs and UTVs</a><a href="#/inventory?q=Kubota&cat=atvs-utvs" class="sub">Kubota UTVs</a><a href="#/inventory?cat=lawn-mowers">Lawn Mowers</a><a href="#/inventory?cat=attachments">Attachments</a><a href="#/inventory?cat=grapples" class="sub">Grapples</a></div>
-    <div><div class="grp">Auctions</div><a href="#/auctions">View All Auctions</a><a href="#/consignment">Consignment</a><a href="${REGISTER_URL}" target="_blank" rel="noopener">Register To Bid ${ic('ext', 13)}</a><div class="grp">Buy smarter</div><a href="#/clearance">Clearance</a><a href="#/value-your-trade">Value Your Trade</a><a href="#/financing">Financing</a><a href="#/inventory" style="font-weight:600;color:var(--navy)">All equipment ${ic('arrow', 14)}</a></div></div>`;
+  /* Inventory menu: columns > groups (label) > links > optional nested model links */
+  const INV_MENU = [
+    [{ h: 'Construction', items: [
+      ['Dozers', '#/inventory?cat=dozers'],
+      ['Excavators', '#/inventory?cat=excavators', [['Kubota KX040 Mini Excavators', '#/inventory?q=KX040'], ['Kubota U55 Excavators', '#/inventory?q=U55']]],
+      ['Loader Backhoes', '#/inventory?cat=loader-backhoes'],
+      ['Skid Steers', '#/inventory?cat=skid-steers', [['Kubota Track Loaders', '#/inventory?q=Kubota%20SVL'], ['Kubota SVL65', '#/inventory?q=SVL65'], ['Kubota SVL75', '#/inventory?q=SVL75'], ['Kubota SVL97', '#/inventory?q=SVL97']]],
+      ['Telehandlers', '#/inventory?cat=telehandlers'],
+      ['Compactors / Rollers', '#/inventory?cat=compactors']] }],
+    [{ h: 'Tractors and Ag', items: [
+      ['Less than 40 HP', '#/inventory?cat=tractors&hp=lt40'], ['40 HP to 99 HP', '#/inventory?cat=tractors&hp=40-99'], ['100 HP to 174 HP', '#/inventory?cat=tractors&hp=100-174']] },
+     { h: 'More', items: [
+      ['Trucks', '#/inventory?cat=trucks'], ['Trailers', '#/inventory?cat=trailers'],
+      ['ATVs and UTVs', '#/inventory?cat=atvs-utvs', [['Kubota UTVs', '#/inventory?q=Kubota&cat=atvs-utvs']]],
+      ['Lawn Mowers', '#/inventory?cat=lawn-mowers'],
+      ['Attachments', '#/inventory?cat=attachments', [['Grapples', '#/inventory?cat=grapples']]]] }],
+    [{ h: 'Auctions', items: [
+      ['View All Auctions', '#/auctions'], ['Consignment', '#/consignment'], ['Register To Bid', REGISTER_URL, null, true]] },
+     { h: 'Buy smarter', items: [
+      ['Clearance', '#/clearance'], ['Value Your Trade', '#/value-your-trade'], ['Financing', '#/financing']] }]
+  ];
+  const mmLink = ([t, href, sub, ext]) => `<a href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}>${t}${ext ? ic('ext', 13) : ''}</a>${sub ? `<div class="mm-sub">${sub.map(mmLink).join('')}</div>` : ''}`;
+  const mmGroup = (g, id) => `<div class="mm-grp" role="group" aria-labelledby="${id}"><span class="mm-h" id="${id}">${g.h}</span>${g.items.map(mmLink).join('')}</div>`;
+  const invMenu = `<div class="dd-menu mega"><div class="mm">${INV_MENU.map((col, c) => `<div class="mm-col">${col.map((g, i) => mmGroup(g, `mmh-${c}-${i}`)).join('')}</div>`).join('')}</div>
+    <div class="mm-foot"><a href="#/inventory">All equipment ${ic('arrow', 14)}</a></div></div>`;
+  const invMob = `<details class="m-acc"><summary>Inventory ${ic('chev', 16)}</summary><div class="m-mm"><a class="m-all" href="#/inventory">All equipment ${ic('arrow', 14)}</a>${INV_MENU.flat().map((g, i) => mmGroup(g, `mmm-${i}`)).join('')}</div></details>`;
   const aboutMenu = `<div class="dd-menu"><a href="#/about">Our Company</a><a href="#/location">Location</a><a href="#/careers">Careers</a><a href="#/reviews">Reviews</a></div>`;
   document.body.insertAdjacentHTML('afterbegin', `
   <div class="topbar"><div class="wrap"><div class="tb-l"><span><span class="dot"></span>Open Mon to Fri 8 AM to 5 PM, Sat 8 AM to 12 PM</span><a class="hide-m" href="#/location">${ic('pin', 13)} Trinidad, TX</a><a class="hide-m" href="#/contact">Se habla español</a></div><div class="tb-r"><a class="hide-s" href="${FB}" target="_blank" rel="noopener" aria-label="Facebook">${ic('fb', 14)}</a><a class="hide-s" href="${IG}" target="_blank" rel="noopener" aria-label="Instagram">${ic('ig', 14)}</a><a href="${TEL}">${ic('phone', 13)} ${PHONE}</a></div></div></div>
@@ -1561,7 +1726,7 @@ function shell() {
     <div class="mob"><a class="burger" href="${TEL}" aria-label="Call">${ic('phone', 18)}</a><button class="burger" data-burger aria-label="Open menu">${ic('menu', 20)}</button></div>
   </div></header>
   <div class="mnav" id="mnav"><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><img src="${img('logo')}" alt="Providence Equipment" style="height:44px"><button class="icbtn" data-mclose aria-label="Close menu">${ic('x', 16)}</button></div>
-    <a href="#/">Home</a><a href="#/inventory">Inventory</a><div class="sub">${CATS.filter(c => !c.route).slice(0, 8).map(c => `<a href="#/inventory?cat=${c.k}">${c.n}</a>`).join('')}</div><a href="#/rentals">Rentals</a><a href="#/clearance">Clearance</a><a href="#/auctions">Auctions</a><a href="#/consignment">Consignment</a><a href="#/value-your-trade">Value Your Trade</a><a href="#/financing">Financing</a><a href="#/shipping">Shipping</a><a href="#/about">About</a><div class="sub"><a href="#/location">Location</a><a href="#/careers">Careers</a><a href="#/reviews">Reviews</a></div><a href="#/contact">Contact</a>
+    <a href="#/">Home</a>${invMob}<a href="#/rentals">Rentals</a><a href="#/clearance">Clearance</a><a href="#/auctions">Auctions</a><a href="#/consignment">Consignment</a><a href="#/value-your-trade">Value Your Trade</a><a href="#/financing">Financing</a><a href="#/shipping">Shipping</a><a href="#/about">About</a><div class="sub"><a href="#/location">Location</a><a href="#/careers">Careers</a><a href="#/reviews">Reviews</a></div><a href="#/contact">Contact</a>
     <div style="display:grid;gap:8px;margin-top:18px"><a class="btn btn-y" href="#/financing?apply=1">Apply for Financing</a><a class="btn btn-o" href="${TEL}">${ic('phone', 16)} ${PHONE}</a></div></div></div>
   <main id="main"></main>
   <footer class="site"><div class="wrap">
@@ -1642,7 +1807,6 @@ shell(); render();
     const r = route();
     const show = (on || panelOpen || openId) && showPins;
     layer.innerHTML = !show ? '' : visible().filter(t => t.route === r).map(t => { const p = place(t); if (!p) return ''; return (p.area ? `<div class="fb-area ${t.id === openId ? 'on' : ''}" style="left:${p.area.x}px;top:${p.area.y}px;width:${p.area.w}px;height:${p.area.h}px"></div>` : '') + `<button type="button" class="fb-pin ${t.resolved ? 'res' : ''} ${t.id === openId ? 'on' : ''}" data-pin="${esc(t.id)}" style="left:${p.area ? p.area.x : p.x}px;top:${p.area ? p.area.y : p.y}px" title="${esc(t.author)}: ${esc(t.text.slice(0, 80))}">${t.n}</button>`; }).join('') + (draft ? (() => { const p = place(draft); return p ? (p.area ? `<div class="fb-area on" style="left:${p.area.x}px;top:${p.area.y}px;width:${p.area.w}px;height:${p.area.h}px"></div>` : '') + `<span class="fb-pin new" style="left:${p.area ? p.area.x : p.x}px;top:${p.area ? p.area.y : p.y}px">+</span>` : ''; })() : '');
-    layer.style.height = document.documentElement.scrollHeight + 'px';
   }
   function drawList() {
     const r = route();
